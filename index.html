@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lusaka Council - E-Governance Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .landing-hero {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 50%, #3498db 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .landing-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: shimmer 15s infinite linear;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .landing-hero .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .council-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .council-logo i {
+            font-size: 3rem;
+            color: #f39c12;
+        }
+        
+        .service-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .price-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: linear-gradient(135deg, #27ae60, #219a52);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .price-tag i {
+            font-size: 0.75rem;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #2c5282, #1e3a5f);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        
+        .cta-section * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--secondary-color), #5dade2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .feature-card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        
+        .stats-banner {
+            background: linear-gradient(135deg, #27ae60, #219a52);
+            padding: 2rem;
+            color: white;
+        }
+        
+        .stats-banner .container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .stat-item h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-item p {
+            opacity: 0.9;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        
+        .quick-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .quick-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .quick-stat i {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+
+        @media (max-width: 768px) {
+            .council-logo i {
+                font-size: 2rem;
+            }
+            
+            .quick-stats {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-building-columns"></i>
+                <span>Lusaka Council</span>
+            </a>
+            <div class="navbar-menu">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="#services"><i class="fas fa-cogs"></i> Services</a>
+                <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+                <a href="Userauthentication.html" class="btn btn-success">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero landing-hero">
+        <div class="hero-content">
+            <div class="council-logo">
+                <i class="fas fa-building-columns"></i>
+            </div>
+            <h1>Welcome to Lusaka Council</h1>
+            <p class="lead">E-Governance Portal - Your Digital Gateway to Council Services</p>
+            <p>Access permits, certificates, and essential services online - Anytime, Anywhere</p>
+            
+            <div class="quick-stats">
+                <div class="quick-stat">
+                    <i class="fas fa-users"></i>
+                    <span>50,000+ Citizens Served</span>
+                </div>
+                <div class="quick-stat">
+                    <i class="fas fa-file-alt"></i>
+                    <span>10,000+ Applications Processed</span>
+                </div>
+                <div class="quick-stat">
+                    <i class="fas fa-clock"></i>
+                    <span>24/7 Online Access</span>
+                </div>
+            </div>
+            
+            <div class="hero-buttons" style="margin-top: 2rem;">
+                <a href="Userauthentication.html" class="btn btn-success">
+                    <i class="fas fa-user-plus"></i> Get Started
+                </a>
+                <a href="#services" class="btn btn-outline" style="border-color: white; color: white;">
+                    <i class="fas fa-search"></i> Explore Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-banner">
+        <div class="container">
+            <div class="stat-item">
+                <h2><i class="fas fa-check-circle"></i> 98%</h2>
+                <p>Approval Rate</p>
+            </div>
+            <div class="stat-item">
+                <h2><i class="fas fa-clock"></i> 24h</h2>
+                <p>Average Processing Time</p>
+            </div>
+            <div class="stat-item">
+                <h2><i class="fas fa-shield-alt"></i> 100%</h2>
+                <p>Secure & Confidential</p>
+            </div>
+            <div class="stat-item">
+                <h2><i class="fas fa-star"></i> 4.8</h2>
+                <p>User Satisfaction</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="container" style="padding: 4rem 2rem;">
+        <div class="text-center mb-3">
+            <h2 style="color: var(--primary-color); font-size: 2.2rem; margin-bottom: 0.5rem;">
+                <i class="fas fa-list-alt"></i> Our Services
+            </h2>
+            <p class="text-muted">Choose from our range of online services</p>
+        </div>
+        
+        <div class="service-grid">
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h4>Business Permit</h4>
+                <p>Start or renew your business operations with a comprehensive permit</p>
+                <div class="service-meta">
+                    <span class="price-tag"><i class="fas fa-kwacha"></i> ZMW 500</span>
+                    <span><i class="fas fa-clock"></i> 3-5 days</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-hard-hat"></i>
+                </div>
+                <h4>Construction Permit</h4>
+                <p>Residential, commercial, and infrastructure construction approvals</p>
+                <div class="service-meta">
+                    <span class="price-tag"><i class="fas fa-kwacha"></i> ZMW 2,500</span>
+                    <span><i class="fas fa-clock"></i> 7-14 days</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-calendar-star"></i>
+                </div>
+                <h4>Event Permit</h4>
+                <p>Public events, concerts, festivals, and community gatherings</p>
+                <div class="service-meta">
+                    <span class="price-tag"><i class="fas fa-kwacha"></i> ZMW 300</span>
+                    <span><i class="fas fa-clock"></i> 2-3 days</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-baby"></i>
+                </div>
+                <h4>Birth Certificate</h4>
+                <p>Register and obtain official birth certificates</p>
+                <div class="service-meta">
+                    <span class="price-tag"><i class="fas fa-kwacha"></i> ZMW 50</span>
+                    <span><i class="fas fa-clock"></i> 1-2 days</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h4>Marriage Certificate</h4>
+                <p>Register marriage and obtain certificate</p>
+                <div class="service-meta">
+                    <span class="price-tag"><i class="fas fa-kwacha"></i> ZMW 100</span>
+                    <span><i class="fas fa-clock"></i> 1-2 days</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h4>Residency Certificate</h4>
+                <p>Proof of residency within Lusaka district</p>
+                <div class="service-meta">
+                    <span class="price-tag"><i class="fas fa-kwacha"></i> ZMW 75</span>
+                    <span><i class="fas fa-clock"></i> 1 day</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="background: var(--light-bg); padding: 4rem 2rem;">
+        <div class="text-center mb-3">
+            <h2 style="color: var(--primary-color); font-size: 2.2rem; margin-bottom: 0.5rem;">
+                <i class="fas fa-star"></i> Why Choose Us
+            </h2>
+            <p class="text-muted">Experience the benefits of digital governance</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Save Time</h3>
+                <p>No more long queues. Apply from anywhere, anytime. Track your application status in real-time.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3>Secure & Private</h3>
+                <p>Your data is protected with enterprise-grade security. We prioritize your privacy and confidentiality.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Mobile Friendly</h3>
+                <p>Access all services from any device. Our platform works seamlessly on phones, tablets, and computers.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-file-signature"></i>
+                </div>
+                <h3>Digital Records</h3>
+                <p>All your applications and certificates are stored digitally. Access them anytime you need.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2 style="font-size: 2rem; margin-bottom: 1rem;">
+            <i class="fas fa-rocket"></i> Ready to Get Started?
+        </h2>
+        <p style="font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.9;">
+            Join thousands of citizens who are already enjoying convenient online services
+        </p>
+        <a href="Userauthentication.html" class="btn btn-success" style="padding: 1rem 3rem; font-size: 1.1rem;">
+            <i class="fas fa-sign-in-alt"></i> Login / Register Now
+        </a>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h4><i class="fas fa-building-columns"></i> Lusaka Council</h4>
+                <p>Serving the citizens of Lusaka with pride and dedication.</p>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="#services">Services</a>
+                <a href="#about">About Us</a>
+                <a href="Userauthentication.html">Login</a>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Civic Centre, Lusaka</p>
+                <p><i class="fas fa-phone"></i> +260 970400067
+                <p><i class="fas fa-envelope"></i> nchimunyashiyanda5@gmail.com
+            </div>
+            <div>
+                <h4>Office Hours</h4>
+                <p>Monday - Friday: 08:00 - 17:00</p>
+                <p>Saturday: 09:00 - 13:00</p>
+                <p>Sunday: Closed</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026Lusaka Council Portal. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
+

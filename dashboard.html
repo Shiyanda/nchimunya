@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - Lusaka Council E-Governance</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #1a2d4a;
+            --accent-gold: #f39c12;
+        }
+        
+        .user-header {
+            background: linear-gradient(135deg, #1e3a5f, #2c5282);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .user-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+        }
+        
+        .user-brand .logo {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+        }
+        
+        .user-brand h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        
+        .user-brand p {
+            margin: 0;
+            opacity: 0.8;
+            font-size: 0.85rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1e3a5f;
+        }
+        
+        .user-nav {
+            background: var(--primary-dark);
+            padding: 0.75rem 2rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .user-nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .user-nav a:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .user-nav a.active {
+            background: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+        }
+        
+        .user-nav .logout-btn {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            margin-left: auto;
+        }
+        
+        .user-nav .logout-btn:hover {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, #1e3a5f, #2c5282);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .welcome-banner h2 {
+            margin: 0 0 0.5rem;
+        }
+        
+        .welcome-banner p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .section-title i {
+            color: var(--secondary-color);
+        }
+        
+        /* Service Categories */
+        .service-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        
+        .category-header {
+            padding: 1.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .category-header.permits {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .category-header.certificates {
+            background: linear-gradient(135deg, #27ae60, #219a52);
+        }
+        
+        .category-header .icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .category-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+        
+        .category-header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 0.85rem;
+        }
+        
+        .category-services {
+            padding: 1rem;
+        }
+        
+        .service-request-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .service-request-item:hover {
+            border-color: var(--secondary-color);
+            background: #f8f9fa;
+            transform: translateX(5px);
+        }
+        
+        .service-request-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .service-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .service-info .icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--secondary-color), #5dade2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .service-info h4 {
+            margin: 0 0 0.25rem;
+            color: var(--primary-dark);
+            font-size: 1rem;
+        }
+        
+        .service-info p {
+            margin: 0;
+            color: #7f8c8d;
+            font-size: 0.85rem;
+        }
+        
+        .service-price {
+            text-align: right;
+        }
+        
+        .service-price .price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        
+        .service-price .time {
+            font-size: 0.75rem;
+            color: #7f8c8d;
+        }
+        
+        /* Application Form Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #1e3a5f, #2c5282);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        
+        .modal-close:hover {
+            opacity: 1;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .modal-body .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .modal-body .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+        
+        .modal-body .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+        
+        .modal-body .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        
+        .modal-body textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-service-summary {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .form-service-summary h4 {
+            margin: 0 0 0.5rem;
+            color: var(--primary-dark);
+        }
+        
+        .form-service-summary .price-tag {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #dee2e6;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        
+        .modal-footer button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--accent-color), #219a52);
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+        
+        .btn-cancel {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        .btn-cancel:hover {
+            background: #7f8c8d;
+        }
+        
+        /* My Applications Section */
+        .applications-section {
+            margin-top: 3rem;
+        }
+        
+        .applications-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        
+        .applications-header {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .applications-header h3 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-dark);
+        }
+        
+        .applications-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .applications-table th {
+            background: var(--primary-dark);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .applications-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .applications-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-badge.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-badge.under_review {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        .status-badge.approved {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-badge.rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .no-applications {
+            text-align: center;
+            padding: 3rem;
+            color: #7f8c8d;
+        }
+        
+        .no-applications i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        /* Notifications */
+        .notification-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .notification-toast.show {
+            display: flex;
+        }
+        
+        .notification-toast.success {
+            border-left: 4px solid #27ae60;
+        }
+        
+        .notification-toast.error {
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .notification-toast i {
+            font-size: 1.3rem;
+        }
+        
+        .notification-toast.success i {
+            color: #27ae60;
+        }
+        
+        .notification-toast.error i {
+            color: #e74c3c;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .user-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .quick-actions {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .service-request-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+            
+            .service-price {
+                text-align: left;
+            }
+            
+            .applications-table {
+                font-size: 0.85rem;
+            }
+            
+            .applications-table th,
+            .applications-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- User Header -->
+    <header class="user-header">
+        <div class="user-brand">
+            <div class="logo">
+                <i class="fas fa-building-columns"></i>
+            </div>
+            <div>
+                <h1>Lusaka Council</h1>
+                <p>E-Governance Portal</p>
+            </div>
+        </div>
+        <div class="user-info">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div>
+                <strong id="userName">Welcome</strong>
+                <p style="margin: 0; font-size: 0.8rem; opacity: 0.8;">Citizen Account</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- User Navigation -->
+    <nav class="user-nav">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="#" class="active" onclick="scrollToSection('services')"><i class="fas fa-file-alt"></i> Services</a>
+        <a href="#" onclick="scrollToSection('my-applications')"><i class="fas fa-list"></i> My Applications</a>
+        <a href="#" onclick="logout()" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-container">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <div>
+                <h2><i class="fas fa-hand-paper"></i> Welcome to Your Dashboard</h2>
+                <p>Apply for permits, certificates, and track your applications online</p>
+            </div>
+            <div class="quick-actions">
+                <button class="btn btn-success" onclick="scrollToSection('services')">
+                    <i class="fas fa-plus-circle"></i> New Application
+                </button>
+            </div>
+        </div>
+
+        <!-- Service Categories -->
+        <div class="service-categories" id="services">
+            <!-- Council Permits -->
+            <div class="category-card">
+                <div class="category-header permits">
+                    <div class="icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div>
+                        <h3>Council Permits</h3>
+                        <p>Business, Construction & Events</p>
+                    </div>
+                </div>
+                <div class="category-services">
+                    <div class="service-request-item" onclick="openApplicationForm('permit', 'business')">
+                        <div class="service-info">
+                            <div class="icon"><i class="fas fa-store"></i></div>
+                            <div>
+                                <h4>Business Permit</h4>
+                                <p>Start or renew business operations</p>
+                            </div>
+                        </div>
+                        <div class="service-price">
+                            <div class="price">ZMW 500</div>
+                            <div class="time"><i class="fas fa-clock"></i> 3-5 days</div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-request-item" onclick="openApplicationForm('permit', 'construction')">
+                        <div class="service-info">
+                            <div class="icon"><i class="fas fa-hard-hat"></i></div>
+                            <div>
+                                <h4>Construction Permit</h4>
+                                <p>Building & development approvals</p>
+                            </div>
+                        </div>
+                        <div class="service-price">
+                            <div class="price">ZMW 2,500</div>
+                            <div class="time"><i class="fas fa-clock"></i> 7-14 days</div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-request-item" onclick="openApplicationForm('permit', 'event')">
+                        <div class="service-info">
+                            <div class="icon"><i class="fas fa-calendar-star"></i></div>
+                            <div>
+                                <h4>Event Permit</h4>
+                                <p>Public events & gatherings</p>
+                            </div>
+                        </div>
+                        <div class="service-price">
+                            <div class="price">ZMW 300</div>
+                            <div class="time"><i class="fas fa-clock"></i> 2-3 days</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Council Certificates -->
+            <div class="category-card">
+                <div class="category-header certificates">
+                    <div class="icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div>
+                        <h3>Certificates & Registrations</h3>
+                        <p>Birth, Marriage & Residency</p>
+                    </div>
+                </div>
+                <div class="category-services">
+                    <div class="service-request-item" onclick="openApplicationForm('certificate', 'birth')">
+                        <div class="service-info">
+                            <div class="icon"><i class="fas fa-baby"></i></div>
+                            <div>
+                                <h4>Birth Certificate</h4>
+                                <p>Register & obtain birth records</p>
+                            </div>
+                        </div>
+                        <div class="service-price">
+                            <div class="price">ZMW 50</div>
+                            <div class="time"><i class="fas fa-clock"></i> 1-2 days</div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-request-item" onclick="openApplicationForm('certificate', 'marriage')">
+                        <div class="service-info">
+                            <div class="icon"><i class="fas fa-heart"></i></div>
+                            <div>
+                                <h4>Marriage Certificate</h4>
+                                <p>Register marriage & get certificate</p>
+                            </div>
+                        </div>
+                        <div class="service-price">
+                            <div class="price">ZMW 100</div>
+                            <div class="time"><i class="fas fa-clock"></i> 1-2 days</div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-request-item" onclick="openApplicationForm('certificate', 'residency')">
+                        <div class="service-info">
+                            <div class="icon"><i class="fas fa-home"></i></div>
+                            <div>
+                                <h4>Residency Certificate</h4>
+                                <p>Proof of residency in Lusaka</p>
+                            </div>
+                        </div>
+                        <div class="service-price">
+                            <div class="price">ZMW 75</div>
+                            <div class="time"><i class="fas fa-clock"></i> 1 day</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Applications Section -->
+        <div class="applications-section" id="my-applications">
+            <h3 class="section-title">
+                <i class="fas fa-list-alt"></i> My Applications
+            </h3>
+            
+            <div class="applications-card">
+                <div class="applications-header">
+                    <h3><i class="fas fa-clock"></i> Recent Applications</h3>
+                </div>
+                <table class="applications-table">
+                    <thead>
+                        <tr>
+                            <th>Application #</th>
+                            <th>Service Type</th>
+                            <th>Category</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsTableBody">
+                        <!-- Applications will be loaded here -->
+                    </tbody>
+                </table>
+                <div id="noApplications" class="no-applications" style="display: none;">
+                    <i class="fas fa-folder-open"></i>
+                    <h4>No Applications Yet</h4>
+                    <p>Start by submitting an application using the services above</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Form Modal -->
+    <div id="applicationModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle"><i class="fas fa-file-alt"></i> New Application</h3>
+                <button class="modal-close" onclick="closeApplicationModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-service-summary">
+                    <h4 id="serviceName">Service Name</h4>
+                    <p id="serviceDescription">Description</p>
+                    <span id="servicePrice" class="price-tag">ZMW 0</span>
+                </div>
+                
+<form id="applicationForm" onsubmit="return false;">
+                    <input type="hidden" id="serviceType">
+                    <input type="hidden" id="serviceId">
+                    
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="applicantName" class="form-control" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="applicantEmail" class="form-control" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Additional Details <span style="color: #7f8c8d; font-weight: normal;">(Optional)</span></label>
+                        <textarea id="applicationDescription" class="form-control" placeholder="Provide any additional information relevant to your application..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeApplicationModal()">Cancel</button>
+<button class="btn-submit" onclick="submitUserApplication()">
+                    <i class="fas fa-paper-plane"></i> Submit Application
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notificationToast" class="notification-toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationMessage">Application submitted successfully!</span>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        var currentUser = null;
+        var userApplications = [];
+
+        // Service data
+        const services = {
+            permit: {
+                business: { name: 'Business Permit', description: 'Start or renew your business operations', price: 'ZMW 500', time: '3-5 days' },
+                construction: { name: 'Construction Permit', description: 'Residential, commercial, or infrastructure construction', price: 'ZMW 2,500', time: '7-14 days' },
+                event: { name: 'Event Permit', description: 'Public events, concerts, and gatherings', price: 'ZMW 300', time: '2-3 days' }
+            },
+            certificate: {
+                birth: { name: 'Birth Certificate', description: 'Register birth and obtain official certificate', price: 'ZMW 50', time: '1-2 days' },
+                marriage: { name: 'Marriage Certificate', description: 'Register marriage and obtain certificate', price: 'ZMW 100', time: '1-2 days' },
+                residency: { name: 'Residency Certificate', description: 'Proof of residency within Lusaka district', price: 'ZMW 75', time: '1 day' }
+            }
+        };
+
+        // Load user data
+        async function loadDashboard() {
+            var user = localStorage.getItem('currentUser');
+            if(!user) {
+                window.location.href = 'Userauthentication.html';
+                return;
+            }
+            
+            currentUser = JSON.parse(user);
+            if(currentUser.role === 'admin') {
+                window.location.href = 'adminpanel.html';
+                return;
+            }
+            
+            // Update UI with user info
+            document.getElementById('userName').textContent = currentUser.first_name + ' ' + currentUser.last_name;
+            document.getElementById('applicantName').value = currentUser.first_name + ' ' + currentUser.last_name;
+            document.getElementById('applicantEmail').value = currentUser.email;
+            
+            // Load applications
+            loadApplications();
+        }
+
+        // Load user applications
+        async function loadApplications() {
+            userApplications = await getUserApplications();
+            displayApplications();
+        }
+
+        // Display applications in table
+        function displayApplications() {
+            var tbody = document.getElementById('applicationsTableBody');
+            var noApps = document.getElementById('noApplications');
+            
+            if(userApplications.length === 0) {
+                tbody.innerHTML = '';
+                noApps.style.display = 'block';
+                return;
+            }
+            
+            noApps.style.display = 'none';
+            tbody.innerHTML = userApplications.map(app => 
+                '<tr>' +
+                '<td><strong>' + app.application_number + '</strong></td>' +
+                '<td style="text-transform: capitalize;">' + app.service_type + '</td>' +
+                '<td>' + (app.service_id ? app.service_id.charAt(0).toUpperCase() + app.service_id.slice(1) : '-') + '</td>' +
+                '<td>' + new Date(app.application_date).toLocaleDateString() + '</td>' +
+                '<td><span class="status-badge ' + app.status + '">' + app.status.replace('_', ' ') + '</span></td>' +
+                '</tr>'
+            ).join('');
+        }
+
+        // Open application form
+        function openApplicationForm(serviceType, serviceId) {
+            var service = services[serviceType][serviceId];
+            
+            document.getElementById('serviceType').value = serviceType;
+            document.getElementById('serviceId').value = serviceId;
+            document.getElementById('serviceName').textContent = service.name;
+            document.getElementById('serviceDescription').textContent = service.description + ' - Processing time: ' + service.time;
+            document.getElementById('servicePrice').textContent = service.price;
+            document.getElementById('applicationDescription').value = '';
+            
+            document.getElementById('applicationModal').classList.add('active');
+        }
+
+        // Close application modal
+        function closeApplicationModal() {
+            document.getElementById('applicationModal').classList.remove('active');
+        }
+
+// Submit application form
+        async function submitUserApplication() {
+            console.log("Submit button clicked");
+            
+            var serviceType = document.getElementById('serviceType').value;
+            var serviceId = document.getElementById('serviceId').value;
+            var description = document.getElementById('applicationDescription').value;
+            
+            console.log("Service Type:", serviceType, "Service ID:", serviceId);
+            
+            if(!serviceType || !serviceId) {
+                alert('Please select a service');
+                return;
+            }
+            
+            try {
+                var result = await submitApplication(serviceType, serviceId, description);
+                console.log("Result:", result);
+                
+                if(result.success) {
+                    alert('Application submitted successfully! Application Number: ' + result.application_number);
+                    closeApplicationModal();
+                    loadApplications();
+                } else {
+                    alert(result.message || 'Failed to submit application');
+                }
+            } catch(e) {
+                console.error("Error:", e);
+                alert('Error submitting application: ' + e.message);
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            var toast = document.getElementById('notificationToast');
+            var icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            
+            toast.className = 'notification-toast ' + type;
+            toast.querySelector('i').className = 'fas ' + icon;
+            document.getElementById('notificationMessage').textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Logout
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Close modal on outside click
+        document.getElementById('applicationModal').addEventListener('click', function(e) {
+            if(e.target === this) {
+                closeApplicationModal();
+            }
+        });
+
+        // Initialize dashboard
+        loadDashboard();
+    </script>
+</body>
+</html>
+
